@@ -50,7 +50,8 @@ Show configurations by scope: `git config --list --show-scope`
 
 Procedure
 1. Generate a public-private key pair with `ssh-keygen` (see [ssh.md](ssh.md))
-   - Tip: no passphrase; use a filename that indicates the repository it will be associated with (e.g., `id_ed25519_deploykey-{repo}`)
+   - Use a filename that indicates the repository it will be associated with (e.g., `id_ed25519_deploykey-{repo}`)
+   - Assuming that (1) this key is not used for any other purpose/project, (2) this repository is non-critical, and (3) the local repo is on a Linux machine, then choosing to save this key on disk unencrypted (without a passphrase) would allow more convenient git remote operations without being asked for the passphrase each time. See also the [section on using AI agents below](#keeping-ai-agents-from-reading-ssh-private-keys).
 2. Copy the public key to the GitHub repository settings: https://github.com/{owner}/{repo}/settings/keys
 3. Add the following to ~/.ssh/config:
 
