@@ -77,7 +77,7 @@ What is the standard way of using git and SSH with AI agents (e.g., Claude Code)
 
 As described in [ssh.md](ssh.md), when authenticating an SSH connection, `ssh` first tries to get the private key from any socket established by `ssh-agent`. AI agent sandboxes typically block access to Unix sockets, so this fails. Consequently, `ssh` tries to read the private key file ~/.ssh/id* directly. If the file is passphrase-encrypted, then this step also fails.
 - On macOS, one can setup SSH to use the macOS Keychain (`UseKeychain yes`), thereby enabling SSH to obtain the passphrase for the private key file.
-- On Linux, OpenSSH has no equivalent of `UseKeychain`, so from within the sandbox, ssh can neither get the private key from an agent (sockets blocked) nor decrypt it via a keychain.
+- On Linux, OpenSSH has no equivalent of `UseKeychain`, so from within the sandbox, `ssh` can neither get the private key from `ssh-agent` (sockets blocked) nor decrypt it via a keychain.
 
 Consequently, on Linux, these are the only simple ways I know to allow AI agents to perform SSH operations:
 - sandbox enabled, private key unencrypted --> risk of leaking private key as plaintext
